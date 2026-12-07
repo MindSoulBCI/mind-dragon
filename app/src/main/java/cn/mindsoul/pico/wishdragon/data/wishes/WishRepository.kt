@@ -1,4 +1,5 @@
 package cn.mindsoul.pico.wishdragon.data.wishes
+import cn.mindsoul.pico.wishdragon.i18n.tr
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
@@ -16,8 +17,8 @@ class WishRepository(context:Context,storeName:String="dragon_wishes"){
  }.getOrDefault(emptyList())
  private fun save(all:List<DragonWish>){val array=JSONArray();all.forEach{r->array.put(JSONObject().put("id",r.id).put("author",r.author).put("text",r.text).put("shared",r.shared).put("date",r.date).put("likes",JSONArray(r.likes.toList())))};prefs.edit().putString("wishes",array.toString()).apply();rows.value=all}
  fun add(author:String,text:String,shared:Boolean):String{
- val clean=text.trim();if(clean.isBlank()||clean.length>100)return "心愿需为1–100字"
- if(rows.value.size>=200)return "本机心愿已达200条，请删除旧记录后再添加"
+ val clean=text.trim();if(clean.isBlank()||clean.length>100)return tr("心愿需为1–100字","Wishes must be 1–100 characters")
+ if(rows.value.size>=200)return tr("本机心愿已达200条，请删除旧记录后再添加","This device has reached 200 wishes. Delete old ones to add more.")
  save(listOf(DragonWish(java.util.UUID.randomUUID().toString(),author,clean,shared,LocalDate.now(ZoneId.of("Asia/Shanghai")).toString(),emptySet()))+rows.value);return ""
  }
  fun like(id:String,user:String){save(rows.value.map{if(it.id==id&&it.shared)it.copy(likes=if(user in it.likes)it.likes-user else it.likes+user)else it})}

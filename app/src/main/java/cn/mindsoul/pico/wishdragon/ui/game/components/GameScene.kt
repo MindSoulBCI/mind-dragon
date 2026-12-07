@@ -1,4 +1,5 @@
 package cn.mindsoul.pico.wishdragon.ui.game.components
+import cn.mindsoul.pico.wishdragon.i18n.tr
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Modifier
@@ -47,7 +48,7 @@ private class DragonScene {
  key(s.revision,s.summoned,s.choice,s.removedParts,s.creatures.isEmpty(),immersive){
  val scene=remember{DragonScene()}
  var ready by remember{mutableStateOf(false)}
- var message by remember{mutableStateOf("正在准备独立龙珠…")}
+ var message by remember{mutableStateOf(tr("正在准备独立龙珠…","Preparing Dragon Pearls…"))}
  DisposableEffect(scene,lifecycle){val observer=LifecycleEventObserver{_,e->if(e==Lifecycle.Event.ON_PAUSE){scene.reset?.invoke();scene.hovered.clear()}};lifecycle.addObserver(observer);onDispose{lifecycle.removeObserver(observer);scene.dispose()}}
  LaunchedEffect(ready){if(ready){var time=0f;var wasCharging=false
  while(isActive){delay(33);time+=.033f
@@ -85,8 +86,8 @@ private class DragonScene {
  SpatialView(modifier=Modifier.fillMaxSize().pointerInput(scene){detectSpatialPointerEvent(context=context){scene.pointer?.invoke(it)?:false}},
  attachments={ ((1..7).toList()+if(s.summoned)listOf(100)else emptyList()).forEach{id->AttachmentPanel("part-$id"){
  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
- Button(onClick={send(GameEvent.Part(id));send(GameEvent.Hide)}){Text("隐藏")}
- Button(onClick={send(GameEvent.Part(id));send(GameEvent.Delete)}){Text("删除")}
+ Button(onClick={send(GameEvent.Part(id));send(GameEvent.Hide)}){Text(tr("隐藏","Hide"))}
+ Button(onClick={send(GameEvent.Part(id));send(GameEvent.Delete)}){Text(tr("删除","Delete"))}
  }
  }}},
  initial={content,attachments->
@@ -100,7 +101,7 @@ private class DragonScene {
  val anchor=Entity();fitted.addChild(anchor);anchor.addChild(visual)
  val vt=visual.components[TransformComponent::class.java]!!
  visual.findEntity("LogosGlow")?.enabled=false;visual.findEntity("BallGlow")?.enabled=false
- val bounds=visual.getVisualBounds(anchor);val extent=maxOf(bounds.size.x,bounds.size.y,bounds.size.z);check(extent>0&&extent.isFinite()){"模型几何无效"}
+ val bounds=visual.getVisualBounds(anchor);val extent=maxOf(bounds.size.x,bounds.size.y,bounds.size.z);check(extent>0&&extent.isFinite()){tr("模型几何无效","Invalid model geometry")}
  val scale=(if(id==100)4.05f else .32f)/extent
  vt.setScaleVector(Vector3(scale,scale,scale));val base=visual.getVisualBounds(anchor).center*(-1f);vt.setPosition(base)
  val pos=if(id==100)Vector3(0f,2.25f,0f) else if(s.summoned)Vector3(cos(id*2.4f)*.055f,sin(id*2.4f)*.055f,(id-4)*.016f) else if(id<=3)Vector3((id-2)*.46f,.22f,0f)else Vector3((id-5.5f)*.46f,-.22f,0f)
@@ -161,9 +162,9 @@ private class DragonScene {
  }
  handled
  }
- ready=true;message=if(ids.isEmpty())"场景为空，重新许愿恢复龙珠"else"";notifyReady()
+ ready=true;message=if(ids.isEmpty())tr("场景为空，重新许愿恢复龙珠","Scene is empty. Make a wish to restore the pearls.")else"";notifyReady()
  android.util.Log.i("DragonScene","loaded parts=${scene.actors.keys} immersive=$immersive blue=${s.summoned}")
- }catch(e:CancellationException){throw e}catch(e:Exception){message="模型加载失败：${e.message}";android.util.Log.e("DragonScene",message,e)}
+ }catch(e:CancellationException){throw e}catch(e:Exception){message=tr("模型加载失败：${e.message}","Model failed to load: ${e.message}");android.util.Log.e("DragonScene",message,e)}
  })
  if(message.isNotEmpty())Text(message)
  }

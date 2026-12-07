@@ -1,4 +1,5 @@
 package cn.mindsoul.pico.wishdragon.ui.game
+import cn.mindsoul.pico.wishdragon.i18n.tr
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cn.mindsoul.pico.wishdragon.ui.account.*
@@ -25,8 +26,8 @@ import kotlinx.coroutines.*
  LaunchedEffect(state.charging){if(ticker&&state.charging)nav.openWindowContainer("WishProgress","progress")}
  val enter:()->Unit={scope.launch{when(val result=nav.openStage("GameStage",StageStyle.Mixed)){
   OpenStageResult.Allowed->{nav.closeWindowContainer("DragonWishes","wishes");nav.closeWindowContainer("Devices","devices");nav.closeWindowContainer("EEG","eeg");vm.onEvent(GameEvent.Immersive(true));nav.openWindowContainer("Controls","controls")}
-  OpenStageResult.NotAllowed->vm.onEvent(GameEvent.Message("系统暂不允许进入空间体验"))
-  is OpenStageResult.Error->vm.onEvent(GameEvent.Message("打开失败：${result.reason}"))
+  OpenStageResult.NotAllowed->vm.onEvent(GameEvent.Message(tr("系统暂不允许进入空间体验","The system doesn't allow immersive mode right now")))
+  is OpenStageResult.Error->vm.onEvent(GameEvent.Message(tr("打开失败：${result.reason}","Couldn't open: ${result.reason}")))
  }}}
  val exit:()->Unit={scope.launch{nav.restoreWindowContainer("GameHome");nav.closeStage();nav.closeWindowContainer("Controls","controls");vm.onEvent(GameEvent.Immersive(false))}}
  val brain:()->Unit={
