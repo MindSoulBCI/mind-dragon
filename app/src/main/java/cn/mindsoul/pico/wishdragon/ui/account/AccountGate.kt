@@ -224,11 +224,11 @@ class AccountViewModel(context: Context) : ViewModel() {
                     if (kind == "privacy") {
                         Text(tr("1. 游客模式：无需提供邮箱、密码，不创建账号。","1. Guest mode: no email or password needed, and no account is created."))
                         Text(tr("2. 邮箱账号：注册与登录通过脑云矩阵账号服务（https://mindsoul.cn/forum）完成，邮箱验证码由服务端发送。","2. Email account: registration and sign-in use the MindSoul account service (https://mindsoul.cn/forum); verification codes are emailed by the server."))
-                        Text(tr("3. 体验数据：海洋生物外观、互动与脑电演示主要在本机运行；脑电为模拟数据，不采集真实脑电。","3. Experience data: visuals, interactions and the EEG demo run mainly on this device. EEG data is simulated; no real brain signals are collected."))
+                        Text(tr("3. 体验数据：神龙外观、互动与脑电演示主要在本机运行；脑电为模拟数据，不采集真实脑电。","3. Experience data: visuals, interactions and the EEG demo run mainly on this device. EEG data is simulated; no real brain signals are collected."))
                         Text(tr("喜爱榜与心愿墙、照片与模型素材：保存在本设备应用私有目录，不随账号自动上传。清除应用数据或卸载将删除这些记录。","Rankings, the wish wall, photos and model assets are stored in this app's private storage on this device and are not uploaded with your account. Clearing app data or uninstalling deletes them."))
                         Text(tr("4. 外部页面：主动点击 MindSoul 官网后，由浏览器打开外部网站，该网站的数据处理规则需另行查看。","4. External pages: tapping the MindSoul website opens it in your browser; that site's own data practices apply."))
                     } else {
-                        Text(tr("1. 意念神龙提供海洋生物陪伴与交互体验。你可以选择游客模式，或使用邮箱注册登录脑云矩阵账号。","1. Mind Dragon offers an interactive companion experience. You can use guest mode, or register and sign in to a MindSoul account by email."))
+                        Text(tr("1. 意念神龙提供神龙陪伴与交互体验。你可以选择游客模式，或使用邮箱注册登录脑云矩阵账号。","1. Mind Dragon offers an interactive companion experience. You can use guest mode, or register and sign in to a MindSoul account by email."))
                         Text(tr("2. 脑机接口面板与脑电波形为模拟演示，不代表设备已连接，不用于医疗诊断或治疗。","2. The BCI panel and EEG waveforms are simulated demos. They do not mean a device is connected and are not for medical diagnosis or treatment."))
                         Text(tr("3. 请在周围空间安全、身体舒适时使用，感到不适时停止体验。","3. Use only in a safe space while comfortable, and stop if you feel unwell."))
                     }
